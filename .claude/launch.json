@@ -10,9 +10,16 @@
     },
     {
       "name": "yuzu-desktop",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "/Users/priyamvada/Documents", "-p", "3001", "--no-clipboard"],
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import os,http.server,socketserver; os.chdir('/Users/priyamvada/Documents'); socketserver.TCPServer.allow_reuse_address=True; httpd=socketserver.TCPServer(('',3001),http.server.SimpleHTTPRequestHandler); httpd.serve_forever()"],
       "port": 3001,
+      "autoPort": false
+    },
+    {
+      "name": "kael-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/priyamvada/Documents/kael/node_modules/.bin/vite", "--config", "/Users/priyamvada/Documents/kael/vite.config.ts", "/Users/priyamvada/Documents/kael"],
+      "port": 5174,
       "autoPort": false
     }
   ]
