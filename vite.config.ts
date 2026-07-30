@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/yuzu-a/',
+  base: '/yuzu-a/app/',
   server: {
     hmr: { overlay: false },
   },
