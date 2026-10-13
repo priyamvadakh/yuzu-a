@@ -7,50 +7,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        amber: {
-          25: '#F5EDE7',
-        },
-        yuzu: {
-          25:  '#faf7f4',
-          50:  '#fffbeb',
-          75:  '#fff3c4',
-          100: '#f5ede7',
-          200: '#fef08a',
-          300: '#fcd34d',
-          400: '#f6c453',
-          500: '#f5d000',
-          600: '#ca8a04',
-          700: '#a16207',
-          800: '#601919',
-          900: '#4c1515',
-          950: '#2a0a0a',
-          'amber-text': '#7a5510',
-        },
-        stem: {
-          400: '#00ad5e',
-        },
+        // Mirrors ../yuzu-tokens.css, generated from the yuzu-sdk Figma library. yuzu-950 is the only extra.
+        yuzu: { 25: '#faf7f4', 50: '#fff7db', 75: '#fff3c4', 100: '#fde9a9', 200: '#fbd86f', 300: '#fcd34d', 400: '#f6c453', 500: '#f59e0b', 600: '#d4a030', 700: '#a87820', 800: '#7a5510', 900: '#4c1515', 950: '#2a0a0a' },
+        amber: { 25: '#f5ede7', 50: '#f4e9e1', 100: '#f0e0d4', 700: '#601919', 800: '#4c1515' },
+        stem: { 25: '#f9fefb', 50: '#dcfce7', 100: '#bbf7d0', 200: '#4ade80', 300: '#16c964', 400: '#00ad5e', 500: '#008a4a', 600: '#007a42', 700: '#005c30' },
+        neutral: { 0: '#ffffff', 50: '#fafafa', 100: '#f5f5f5', 200: '#eeeeee', 300: '#e0e0e0', 400: '#bdbdbd', 500: '#9e9e9e', 600: '#757575', 700: '#616161', 800: '#424242', 900: '#212121' },
+        red: { 50: '#fef2f2', 300: '#fca5a5', 500: '#ef4444', 700: '#b91c1c' },
+        blue: { 50: '#eff6ff', 100: '#e0e6f4', 300: '#93c5fd', 500: '#3b82f6', 700: '#1d4ed8' },
+        purple: { 50: '#f5f3ff', 300: '#c4b5fd', 500: '#8b5cf6', 700: '#6d28d9' },
+        coral: { 50: '#fff1ee', 300: '#fca58c', 400: '#ff8562', 500: '#f4522a', 700: '#c2360e' },
+        teal: { 50: '#f0fdfa', 300: '#5eead4', 500: '#14b8a6', 700: '#0f766e' },
+        yellow: { 25: '#fffde8', 50: '#fff9c0', 100: '#fff380', 200: '#ffe940', 300: '#f5d000', 400: '#e6c000', 500: '#c9a800', 600: '#a88c00', 700: '#7a6500', 800: '#4d3f00', 900: '#261f00' },
+        lemon: { 25: '#fefff0', 50: '#faffd6', 100: '#f5ffad', 200: '#eeff70', 300: '#e2f52a', 400: '#ccdf00', 500: '#aaba00', 600: '#889400', 700: '#656e00', 800: '#424800', 900: '#212400' },
         brand: {
-          bg: '#ffffff',
+          bg: '#ffffff',             // color/bg/surface
           paper: '#ffffff',
-          warm: '#f5ede7',
-          text: '#3e3f40',
-          'text-secondary': '#808284',
-          'text-tertiary': '#535862',
-          'text-disabled': '#d9d9da',
-          border: '#eeeeee',
-          hover: '#f5f5f5',
-        },
-        neutral: {
-          0: '#ffffff',
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#eeeeee',
-          300: '#d9d9da',
-          400: '#a6a6a8',
-          500: '#888d96',
-          600: '#6b7280',
-          700: '#4d4e4f',
-          800: '#3c4047',
+          warm: '#f5ede7',           // amber-25
+          text: '#212121',           // color/text/primary
+          'text-secondary': '#757575', // color/text/secondary
+          'text-tertiary': '#616161',  // neutral-700
+          'text-disabled': '#e0e0e0',  // color/text/disabled
+          border: '#eeeeee',         // color/border/default
+          hover: '#f5f5f5',          // color/action/ghost/bg-hover
         },
       },
       fontFamily: {

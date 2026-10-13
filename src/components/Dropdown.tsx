@@ -85,7 +85,7 @@ export default function Dropdown({
         onKeyDown={handleKeyDown}
         className={`w-full flex items-center justify-between rounded-xl border bg-white text-left transition focus:outline-none focus:ring-2 focus:ring-yuzu-400 focus:border-transparent ${
           error
-            ? 'border-red-300 hover:border-red-400'
+            ? 'border-red-300 hover:border-red-500'
             : open
               ? 'border-yuzu-400 ring-2 ring-yuzu-400'
               : 'border-brand-border hover:border-neutral-300'

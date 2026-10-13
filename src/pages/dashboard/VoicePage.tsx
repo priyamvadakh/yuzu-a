@@ -37,15 +37,15 @@ const CALLS: Call[] = [
 ]
 
 const DIRECTION_CONFIG: Record<CallDirection, { icon: typeof PhoneIncoming; bg: string; iconColor: string }> = {
-  inbound:  { icon: PhoneIncoming,  bg: 'bg-green-100',  iconColor: 'text-green-600' },
-  outbound: { icon: PhoneOutgoing,  bg: 'bg-blue-100',   iconColor: 'text-blue-600' },
-  missed:   { icon: PhoneMissed,    bg: 'bg-red-100',    iconColor: 'text-red-500' },
-  transfer: { icon: PhoneForwarded, bg: 'bg-purple-100', iconColor: 'text-purple-600' },
+  inbound:  { icon: PhoneIncoming,  bg: 'bg-stem-50',  iconColor: 'text-stem-500' },
+  outbound: { icon: PhoneOutgoing,  bg: 'bg-blue-100',   iconColor: 'text-blue-700' },
+  missed:   { icon: PhoneMissed,    bg: 'bg-red-50',    iconColor: 'text-red-500' },
+  transfer: { icon: PhoneForwarded, bg: 'bg-purple-50', iconColor: 'text-purple-700' },
 }
 
 const RESULT_COLORS: Record<CallResult, string> = {
-  Answered:   'text-green-600 bg-green-50',
-  'No-Answer': 'text-orange-500 bg-orange-50',
+  Answered:   'text-stem-500 bg-stem-25',
+  'No-Answer': 'text-coral-500 bg-coral-50',
   Failed:     'text-red-500 bg-red-50',
   Cancel:     'text-neutral-500 bg-neutral-100',
 }

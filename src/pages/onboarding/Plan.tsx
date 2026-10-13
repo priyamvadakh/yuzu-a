@@ -117,7 +117,7 @@ export default function Plan() {
               {label}
               {badge && (
                 <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${
-                  billing === key ? 'bg-green-100 text-green-700' : 'bg-neutral-200 text-neutral-500'
+                  billing === key ? 'bg-stem-50 text-stem-600' : 'bg-neutral-200 text-neutral-500'
                 }`}>
                   {badge}
                 </span>
@@ -161,7 +161,7 @@ export default function Plan() {
                   </>
                 )}
                 {plan.basePrice > 0 && billing !== 'monthly' && (
-                  <p className="text-[10px] text-green-600 font-medium mt-0.5">
+                  <p className="text-[10px] text-stem-500 font-medium mt-0.5">
                     Save {BILLING_OPTIONS.find(b => b.key === billing)!.discount}% vs monthly
                   </p>
                 )}

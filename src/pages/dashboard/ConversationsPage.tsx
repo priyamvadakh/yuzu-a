@@ -217,16 +217,16 @@ const isExternal = (c: Conversation) => EXTERNAL_TYPES.includes(c.type)
 
 const TYPE_CONFIG: Record<ConvType, { icon: typeof MessageSquare; bg: string; iconColor: string; label: string }> = {
   dm:       { icon: MessageSquare, bg: 'bg-violet-100', iconColor: 'text-violet-600', label: 'DMs' },
-  channel:  { icon: Hash,          bg: 'bg-blue-100',   iconColor: 'text-blue-600',   label: 'Channels' },
-  whatsapp: { icon: Phone,         bg: 'bg-green-100',  iconColor: 'text-green-600',  label: 'WhatsApp' },
-  email:    { icon: Mail,          bg: 'bg-purple-100', iconColor: 'text-purple-600', label: 'Email' },
+  channel:  { icon: Hash,          bg: 'bg-blue-100',   iconColor: 'text-blue-700',   label: 'Channels' },
+  whatsapp: { icon: Phone,         bg: 'bg-stem-50',  iconColor: 'text-stem-500',  label: 'WhatsApp' },
+  email:    { icon: Mail,          bg: 'bg-purple-50', iconColor: 'text-purple-700', label: 'Email' },
   chat:     { icon: MessageSquare, bg: 'bg-sky-100',    iconColor: 'text-sky-600',    label: 'Live Chat' },
 }
 
 const EXT_STATUS_COLORS: Record<ExternalStatus, string> = {
-  Open:     'text-blue-600 bg-blue-50',
-  Pending:  'text-orange-500 bg-orange-50',
-  Resolved: 'text-green-600 bg-green-50',
+  Open:     'text-blue-700 bg-blue-50',
+  Pending:  'text-coral-500 bg-coral-50',
+  Resolved: 'text-stem-500 bg-stem-25',
   Closed:   'text-neutral-500 bg-neutral-100',
 }
 
@@ -423,7 +423,7 @@ function ConversationsPage() {
       const opts = section === 'internal' ? intOpts : extOpts
       const dotColor: Record<string, string> = {
         Unread: 'bg-yuzu-400', Read: 'bg-neutral-300',
-        Open: 'bg-blue-500', Pending: 'bg-orange-400', Resolved: 'bg-green-500', Closed: 'bg-neutral-400',
+        Open: 'bg-blue-500', Pending: 'bg-coral-400', Resolved: 'bg-stem-300', Closed: 'bg-neutral-400',
       }
       return (
         <>
@@ -655,11 +655,11 @@ function ConversationsPage() {
             {paginated.map(conv => {
               const { icon: Icon, bg, iconColor } = TYPE_CONFIG[conv.type]
               return (
-                <tr key={conv.id} className={`border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition-colors cursor-pointer ${conv.aiFlag === 'urgent' ? 'border-l-2 border-l-red-400' : conv.aiFlag === 'attention' ? 'border-l-2 border-l-yellow-400' : 'border-l-2 border-l-transparent'}`}>
+                <tr key={conv.id} className={`border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition-colors cursor-pointer ${conv.aiFlag === 'urgent' ? 'border-l-2 border-l-red-500' : conv.aiFlag === 'attention' ? 'border-l-2 border-l-yellow-400' : 'border-l-2 border-l-transparent'}`}>
                   <td className="pl-2 pr-0 py-3">
                     {conv.aiFlag && (
                       <div title={conv.aiFlag === 'urgent' ? 'AI: Urgent' : 'AI: Needs attention'}
-                        className={`w-5 h-5 rounded-full flex items-center justify-center ${conv.aiFlag === 'urgent' ? 'bg-red-100' : 'bg-yellow-100'}`}>
+                        className={`w-5 h-5 rounded-full flex items-center justify-center ${conv.aiFlag === 'urgent' ? 'bg-red-50' : 'bg-yellow-100'}`}>
                         <Zap className={`w-2.5 h-2.5 ${conv.aiFlag === 'urgent' ? 'text-red-500' : 'text-yellow-500'}`} />
                       </div>
                     )}

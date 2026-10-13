@@ -28,7 +28,7 @@ export default function BillingPage() {
           <p className="text-sm text-brand-text-secondary mb-1">Current Plan</p>
           <p className="text-2xl font-bold text-brand-text">Business</p>
           <p className="text-sm text-brand-text-secondary">$20/user/month</p>
-          <button className="mt-3 text-sm text-yuzu-900 hover:text-yuzu-800 font-medium flex items-center gap-1">
+          <button className="mt-3 text-sm text-yuzu-900 hover:text-amber-700 font-medium flex items-center gap-1">
             Upgrade <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -61,7 +61,7 @@ export default function BillingPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium text-brand-text">{inv.amount}</span>
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700">{inv.status}</span>
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stem-25 text-stem-600">{inv.status}</span>
                   <button className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-brand-text transition-colors">
                     <Download className="w-4 h-4" />
                   </button>
@@ -83,10 +83,10 @@ export default function BillingPage() {
             {USER_CHANGES.map((change, i) => (
               <div key={i} className="flex items-center gap-3 py-2 border-b border-neutral-100 last:border-0">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                  change.action === 'added' ? 'bg-green-50' : 'bg-red-50'
+                  change.action === 'added' ? 'bg-stem-25' : 'bg-red-50'
                 }`}>
                   {change.action === 'added' ? (
-                    <Plus className="w-4 h-4 text-green-600" />
+                    <Plus className="w-4 h-4 text-stem-500" />
                   ) : (
                     <Minus className="w-4 h-4 text-red-500" />
                   )}

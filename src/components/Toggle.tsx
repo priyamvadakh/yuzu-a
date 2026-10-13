@@ -24,7 +24,7 @@ export default function Toggle({ enabled, onChange, size = 'lg', disabled = fals
       ? 'bg-yuzu-400/40 cursor-not-allowed'
       : 'bg-neutral-900 cursor-not-allowed'
     : enabled
-      ? 'bg-yuzu-400 hover:bg-yuzu-500 cursor-pointer'
+      ? 'bg-yuzu-400 hover:bg-yellow-300 cursor-pointer'
       : 'bg-neutral-200 hover:bg-neutral-300 cursor-pointer'
 
   return (

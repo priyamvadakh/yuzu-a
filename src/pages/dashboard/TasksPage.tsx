@@ -22,7 +22,7 @@ interface Task {
 }
 
 const AI_FOCUS_CONFIG: Record<AiFocus, { label: string; iconColor: string; bgColor: string; rowBorder: string; badge: string }> = {
-  now:  { label: 'Focus Now',  iconColor: 'text-red-500',    bgColor: 'bg-red-50',    rowBorder: 'border-l-red-400',    badge: 'bg-red-50 text-red-600' },
+  now:  { label: 'Focus Now',  iconColor: 'text-red-500',    bgColor: 'bg-red-50',    rowBorder: 'border-l-red-500',    badge: 'bg-red-50 text-red-700' },
   soon: { label: 'Focus Soon', iconColor: 'text-yellow-500', bgColor: 'bg-yellow-50', rowBorder: 'border-l-yellow-400', badge: 'bg-yellow-50 text-yellow-700' },
 }
 
@@ -41,12 +41,12 @@ const TASKS: Task[] = [
 
 const STATUS_CONFIG = {
   todo: { label: 'To Do', icon: Circle, color: 'text-neutral-400', bg: 'bg-neutral-100 text-neutral-600' },
-  in_progress: { label: 'In Progress', icon: Clock, color: 'text-blue-500', bg: 'bg-blue-50 text-blue-600' },
-  done: { label: 'Done', icon: CheckCircle2, color: 'text-green-500', bg: 'bg-green-50 text-green-600' },
+  in_progress: { label: 'In Progress', icon: Clock, color: 'text-blue-500', bg: 'bg-blue-50 text-blue-700' },
+  done: { label: 'Done', icon: CheckCircle2, color: 'text-stem-300', bg: 'bg-stem-25 text-stem-500' },
 }
 
 const PRIORITY_COLORS: Record<TaskPriority, string> = {
-  High: 'bg-red-50 text-red-600',
+  High: 'bg-red-50 text-red-700',
   Medium: 'bg-yuzu-50 text-yuzu-900',
   Low: 'bg-neutral-100 text-neutral-500',
 }

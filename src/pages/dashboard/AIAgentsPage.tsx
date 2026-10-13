@@ -111,21 +111,21 @@ function HeroView({ onGetStarted }: { onGetStarted: () => void }) {
               <Zap className="w-4 h-4 text-white" />
             </div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-xs font-bold text-orange-600">AD</div>
+              <div className="w-8 h-8 rounded-full bg-coral-50 flex items-center justify-center text-xs font-bold text-coral-500">AD</div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-brand-text">Anna DiLaurentis</p>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-medium bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded">Hot Lead</span>
+                  <span className="text-[10px] font-medium bg-coral-50 text-coral-500 px-1.5 py-0.5 rounded">Hot Lead</span>
                   <span className="text-[10px] text-brand-text-secondary">AI Agent</span>
                 </div>
               </div>
-              <span className="text-[10px] font-medium bg-green-100 text-green-600 px-2 py-0.5 rounded-full">Open</span>
+              <span className="text-[10px] font-medium bg-stem-50 text-stem-500 px-2 py-0.5 rounded-full">Open</span>
             </div>
             <div className="space-y-3 mb-4">
               <div className="flex justify-end"><div className="bg-neutral-100 rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%]"><p className="text-xs text-brand-text">Hi, I want to sign up for the Beginner Spanish Course. What's included?</p></div></div>
               <div className="flex justify-start"><div className="bg-yuzu-50 border border-yuzu-300/30 rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[80%]"><p className="text-xs text-brand-text">The level 1 course includes live classes and materials, twice a week. Can I get your email for sign up please?</p><div className="flex items-center gap-1 mt-1"><Bot className="w-3 h-3 text-yuzu-900" /><span className="text-[10px] text-yuzu-900 font-medium">AI Agent</span></div></div></div>
               <div className="flex justify-end"><div className="bg-neutral-100 rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%]"><p className="text-xs text-brand-text">My email is annad4@gmail.com</p></div></div>
-              <div className="flex justify-start"><div className="bg-green-50 border border-green-200 rounded-xl px-4 py-2 max-w-[85%]"><p className="text-[10px] text-green-700 font-medium">Conversation closed by AI Agent · Potential Lead</p><p className="text-[10px] text-green-600 mt-0.5">Summary: User provided email and is interested in the Spanish Beginner Course.</p></div></div>
+              <div className="flex justify-start"><div className="bg-stem-25 border border-stem-100 rounded-xl px-4 py-2 max-w-[85%]"><p className="text-[10px] text-stem-600 font-medium">Conversation closed by AI Agent · Potential Lead</p><p className="text-[10px] text-stem-500 mt-0.5">Summary: User provided email and is interested in the Spanish Beginner Course.</p></div></div>
             </div>
             <div className="border-t border-neutral-100 pt-3">
               <p className="text-[10px] font-semibold text-brand-text-secondary mb-2">Contact Details</p>
@@ -179,7 +179,7 @@ function TemplatesView({ onBack, onSelect }: { onBack: () => void; onSelect: (t:
         <div className="hidden lg:block w-72 shrink-0">
           <div className="bg-white rounded-2xl border border-brand-border shadow-sm p-4 mb-5 scale-[0.85] origin-top-right">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-[9px] font-bold text-orange-600">AD</div>
+              <div className="w-6 h-6 rounded-full bg-coral-50 flex items-center justify-center text-[9px] font-bold text-coral-500">AD</div>
               <div><p className="text-[10px] font-semibold text-brand-text">Anna DiLaurentis</p><span className="text-[8px] text-brand-text-secondary">AI Agent</span></div>
               <div className="ml-auto text-[8px] text-brand-text-secondary">Contact Details</div>
             </div>
@@ -357,7 +357,7 @@ function CreateView({ template, onBack }: { template: typeof TEMPLATES[0] | null
                       <div className="flex items-center gap-2">
                         <h4 className="text-sm font-semibold text-brand-text">{action.name}</h4>
                         {action.upgrade && (
-                          <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Upgrade</span>
+                          <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Upgrade</span>
                         )}
                       </div>
                       <p className="text-xs text-brand-text-secondary mt-0.5">{action.desc}</p>
@@ -367,13 +367,13 @@ function CreateView({ template, onBack }: { template: typeof TEMPLATES[0] | null
                   {action.name === 'Trigger Workflows' && (
                     <div className="mt-3 bg-blue-50 rounded-lg p-3 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 text-blue-600 shrink-0" />
+                        <AlertCircle className="w-4 h-4 text-blue-700 shrink-0" />
                         <div>
                           <p className="text-xs font-semibold text-brand-text">No Workflows available</p>
                           <p className="text-xs text-brand-text-secondary">To use this action, first create a Workflow.</p>
                         </div>
                       </div>
-                      <button className="flex items-center gap-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg px-3 py-1.5 transition-colors shrink-0">
+                      <button className="flex items-center gap-1 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-700 rounded-lg px-3 py-1.5 transition-colors shrink-0">
                         <ExternalLink className="w-3 h-3" /> Go to Workflows
                       </button>
                     </div>

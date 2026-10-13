@@ -11,10 +11,10 @@ const MEMBERS = [
 ]
 
 const STATUS_COLORS: Record<string, string> = {
-  online: 'bg-green-400',
+  online: 'bg-stem-200',
   offline: 'bg-neutral-300',
-  break: 'bg-orange-400',
-  meeting: 'bg-blue-400',
+  break: 'bg-coral-400',
+  meeting: 'bg-blue-500',
 }
 
 const STATUS_LABELS: Record<string, string> = {
@@ -85,8 +85,8 @@ export default function TeamPage() {
             <span className="text-sm text-brand-text-tertiary w-28">{member.role}</span>
             <span className="text-sm text-brand-text-tertiary w-20">{member.lang}</span>
             <span className={`text-xs font-medium px-2.5 py-1 rounded-full w-24 text-center ${
-              member.status === 'online' ? 'bg-green-50 text-green-700' :
-              member.status === 'break' ? 'bg-orange-50 text-orange-700' :
+              member.status === 'online' ? 'bg-stem-25 text-stem-600' :
+              member.status === 'break' ? 'bg-coral-50 text-coral-700' :
               member.status === 'meeting' ? 'bg-blue-50 text-blue-700' :
               'bg-neutral-100 text-neutral-500'
             }`}>

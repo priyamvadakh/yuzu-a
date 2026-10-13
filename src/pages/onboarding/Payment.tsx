@@ -55,11 +55,11 @@ export default function Payment() {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-3 mb-4 flex items-start gap-2.5">
+        <div className="bg-red-50 border border-red-300 rounded-2xl p-3 mb-4 flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-medium text-red-800">Payment failed</p>
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-sm font-medium text-red-700">Payment failed</p>
+            <p className="text-sm text-red-700">{error}</p>
           </div>
         </div>
       )}

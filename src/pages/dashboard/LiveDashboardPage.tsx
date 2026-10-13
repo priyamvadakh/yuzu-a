@@ -115,7 +115,7 @@ function KpiTile({ label, value, trend, editing, onHide, dragListeners, dragRef,
           <button
             onPointerDown={e => e.stopPropagation()}
             onClick={onHide}
-            className="p-0.5 rounded bg-white border border-neutral-200 text-neutral-400 hover:text-red-500 hover:border-red-200 transition-colors"
+            className="p-0.5 rounded bg-white border border-neutral-200 text-neutral-400 hover:text-red-500 hover:border-red-300 transition-colors"
           >
             <EyeOff className="w-2.5 h-2.5" />
           </button>
@@ -132,7 +132,7 @@ function KpiTile({ label, value, trend, editing, onHide, dragListeners, dragRef,
       <p className="text-[11px] text-brand-text-secondary mb-1.5 truncate pr-4 pl-1">{label}</p>
       <div className="flex items-end justify-between gap-1">
         <span className="text-xl font-bold text-brand-text leading-none">{value}</span>
-        <span className={`flex items-center gap-0.5 text-[11px] font-medium shrink-0 ${up ? 'text-green-600' : 'text-red-500'}`}>
+        <span className={`flex items-center gap-0.5 text-[11px] font-medium shrink-0 ${up ? 'text-stem-500' : 'text-red-500'}`}>
           {up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
           {up ? '+' : ''}{trend}%
         </span>
@@ -378,8 +378,8 @@ export default function LiveDashboardPage() {
     <div>
       {/* Header */}
       <div className="flex items-center gap-3 mb-5 flex-wrap">
-        <span className="flex items-center gap-1.5 text-[11px] font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />LIVE
+        <span className="flex items-center gap-1.5 text-[11px] font-medium text-stem-500 bg-stem-25 px-2 py-0.5 rounded-full">
+          <span className="w-1.5 h-1.5 rounded-full bg-stem-300 animate-pulse" />LIVE
         </span>
         <div className="flex items-center gap-4 text-sm text-brand-text-secondary">
           <div className="flex items-center gap-1.5">
@@ -387,7 +387,7 @@ export default function LiveDashboardPage() {
             <span>Online Members</span>
             <span className="font-bold text-brand-text">14</span>
             <span className="text-xs text-neutral-400">/28</span>
-            <span className="text-[11px] font-medium text-green-600 flex items-center gap-0.5">
+            <span className="text-[11px] font-medium text-stem-500 flex items-center gap-0.5">
               <TrendingUp className="w-3 h-3" />8%
             </span>
           </div>
@@ -396,7 +396,7 @@ export default function LiveDashboardPage() {
             <span>Active Channels</span>
             <span className="font-bold text-brand-text">12</span>
             <span className="text-xs text-neutral-400">/15</span>
-            <span className="text-[11px] font-medium text-green-600 flex items-center gap-0.5">
+            <span className="text-[11px] font-medium text-stem-500 flex items-center gap-0.5">
               <TrendingUp className="w-3 h-3" />2%
             </span>
           </div>

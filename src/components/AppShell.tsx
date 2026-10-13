@@ -192,7 +192,7 @@ export default function AppShell() {
               <div className="w-9 h-9 rounded-full bg-yuzu-400 flex items-center justify-center text-white text-sm font-semibold">
                 P
               </div>
-              <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400 border-2 border-white" />
+              <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-stem-200 border-2 border-white" />
             </div>
             {!collapsed && (
               <>
@@ -219,14 +219,14 @@ export default function AppShell() {
                   <div className="w-10 h-10 rounded-full bg-yuzu-400 flex items-center justify-center text-white text-sm font-semibold">
                     P
                   </div>
-                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400 border-2 border-white" />
+                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-stem-200 border-2 border-white" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-brand-text truncate">Priya</p>
                   <p className="text-xs text-brand-text-secondary truncate">priyamvada.s.m@...com</p>
                 </div>
-                <span className="text-xs text-green-600 font-medium flex items-center gap-1 shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                <span className="text-xs text-stem-500 font-medium flex items-center gap-1 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-stem-200" />
                   Online
                 </span>
               </div>

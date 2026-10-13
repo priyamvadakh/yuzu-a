@@ -5,7 +5,7 @@ const CONNECTORS = [
     name: 'WhatsApp Business',
     description: 'Send & receive WhatsApp messages, voice notes, locations, and attachments',
     icon: MessageCircle,
-    color: 'bg-green-50 text-green-600',
+    color: 'bg-stem-25 text-stem-500',
     status: 'connected',
     details: [
       { label: 'Business Number', value: '+971 4 123 4567' },
@@ -17,7 +17,7 @@ const CONNECTORS = [
     name: 'SIP Voice',
     description: 'Inbound & outbound calls, DID assignment, skill-based routing',
     icon: Phone,
-    color: 'bg-blue-50 text-blue-600',
+    color: 'bg-blue-50 text-blue-700',
     status: 'connected',
     details: [
       { label: 'Provider', value: 'Twilio' },
@@ -29,7 +29,7 @@ const CONNECTORS = [
     name: 'Zoho CRM',
     description: 'Fetch contact data — name, interactions, last order, notes',
     icon: Database,
-    color: 'bg-orange-50 text-orange-600',
+    color: 'bg-coral-50 text-coral-500',
     status: 'not_configured',
     details: [
       { label: 'Status', value: 'Awaiting API key' },
@@ -41,7 +41,7 @@ const CONNECTORS = [
     name: 'WhatsApp Voice',
     description: 'Voice calling via WhatsApp (optional add-on)',
     icon: MessageCircle,
-    color: 'bg-green-50 text-green-600',
+    color: 'bg-stem-25 text-stem-500',
     status: 'available',
     details: [
       { label: 'Plan Required', value: '$25/user/mo' },
@@ -77,7 +77,7 @@ export default function ConnectorsPage() {
                   </div>
                 </div>
                 {isActive ? (
-                  <ToggleRight className="w-8 h-8 text-green-500 shrink-0" />
+                  <ToggleRight className="w-8 h-8 text-stem-300 shrink-0" />
                 ) : (
                   <ToggleLeft className="w-8 h-8 text-neutral-300 shrink-0" />
                 )}
@@ -94,13 +94,13 @@ export default function ConnectorsPage() {
 
               <div className="flex items-center justify-between">
                 <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-                  isActive ? 'bg-green-50 text-green-700' :
+                  isActive ? 'bg-stem-25 text-stem-600' :
                   connector.status === 'available' ? 'bg-yuzu-50 text-yuzu-900' :
                   'bg-neutral-100 text-neutral-500'
                 }`}>
                   {isActive ? 'Connected' : connector.status === 'available' ? 'Available' : 'Not Configured'}
                 </span>
-                <button className="text-sm text-yuzu-900 hover:text-yuzu-800 font-medium flex items-center gap-1">
+                <button className="text-sm text-yuzu-900 hover:text-amber-700 font-medium flex items-center gap-1">
                   {isActive ? 'Settings' : 'Configure'} <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>

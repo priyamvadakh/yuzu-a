@@ -104,7 +104,7 @@ export default function VerifyOtp() {
 
       <p className="mt-6 text-center text-sm text-brand-text-secondary">
         Didn&apos;t receive the code?{' '}
-        <button className="text-yuzu-900 hover:text-yuzu-800 font-medium">
+        <button className="text-yuzu-900 hover:text-amber-700 font-medium">
           Resend{isWhatsApp ? ' via WhatsApp' : ''}
         </button>
       </p>

@@ -55,10 +55,10 @@ interface DIDNumber {
 const ROLES = ['Member', 'Field Member', 'Support Agent', 'Ops Manager', 'Admin']
 
 const INITIAL_TEAMS: Team[] = [
-  { id: 't1', name: 'Sales', description: 'Outbound sales and lead management', memberIds: ['1', '3'], color: 'bg-blue-50 text-blue-600', type: 'Round Robin' },
-  { id: 't2', name: 'Support', description: 'Customer support and ticket handling', memberIds: ['2', '5'], color: 'bg-green-50 text-green-600', type: 'Skill Based' },
-  { id: 't3', name: 'Operations', description: 'Field operations and logistics', memberIds: ['1', '3', '6'], color: 'bg-purple-50 text-purple-600', type: 'Round Robin' },
-  { id: 't4', name: 'HR', description: 'Human resources and onboarding', memberIds: ['4'], color: 'bg-orange-50 text-orange-600', type: 'Sequential' },
+  { id: 't1', name: 'Sales', description: 'Outbound sales and lead management', memberIds: ['1', '3'], color: 'bg-blue-50 text-blue-700', type: 'Round Robin' },
+  { id: 't2', name: 'Support', description: 'Customer support and ticket handling', memberIds: ['2', '5'], color: 'bg-stem-25 text-stem-500', type: 'Skill Based' },
+  { id: 't3', name: 'Operations', description: 'Field operations and logistics', memberIds: ['1', '3', '6'], color: 'bg-purple-50 text-purple-700', type: 'Round Robin' },
+  { id: 't4', name: 'HR', description: 'Human resources and onboarding', memberIds: ['4'], color: 'bg-coral-50 text-coral-500', type: 'Sequential' },
 ]
 
 const INITIAL_MEMBERS: Member[] = [
@@ -81,7 +81,7 @@ const INITIAL_DIDS: DIDNumber[] = [
   { id: 'd6', number: '+966 11 456 7890', label: 'Riyadh Office', assignedTo: 'Sales', assignedType: 'team', country: 'KSA', status: 'active' },
 ]
 
-const STATUS_COLORS: Record<string, string> = { online: 'bg-green-400', offline: 'bg-neutral-300', break: 'bg-orange-400', meeting: 'bg-blue-400' }
+const STATUS_COLORS: Record<string, string> = { online: 'bg-stem-200', offline: 'bg-neutral-300', break: 'bg-coral-400', meeting: 'bg-blue-500' }
 
 
 const INVOICES = [
@@ -97,10 +97,10 @@ const USER_CHANGES = [
 ]
 
 const CONNECTORS = [
-  { name: 'WhatsApp Business', description: 'Send & receive WhatsApp messages, voice notes, locations & attachments', icon: MessageCircle, color: 'bg-green-50 text-green-600', status: 'connected', details: [{ label: 'Business Number', value: '+971 4 123 4567' }, { label: 'Messages Today', value: '142' }, { label: 'Auto-responses', value: 'Enabled' }] },
-  { name: 'SIP Voice', description: 'Inbound & outbound calls, DID assignment, skill-based routing', icon: Phone, color: 'bg-blue-50 text-blue-600', status: 'connected', details: [{ label: 'Provider', value: 'Twilio' }, { label: 'Active DIDs', value: '4' }, { label: 'Calls Today', value: '43' }] },
-  { name: 'Zoho CRM', description: 'Fetch contact data — name, interactions, last order, notes', icon: Database, color: 'bg-orange-50 text-orange-600', status: 'not_configured', details: [{ label: 'Status', value: 'Awaiting API key' }, { label: 'Synced Contacts', value: '—' }] },
-  { name: 'WhatsApp Voice', description: 'Voice calling via WhatsApp (optional add-on)', icon: MessageCircle, color: 'bg-green-50 text-green-600', status: 'available', details: [{ label: 'Plan Required', value: '$25/user/mo' }, { label: 'Status', value: 'Available to enable' }] },
+  { name: 'WhatsApp Business', description: 'Send & receive WhatsApp messages, voice notes, locations & attachments', icon: MessageCircle, color: 'bg-stem-25 text-stem-500', status: 'connected', details: [{ label: 'Business Number', value: '+971 4 123 4567' }, { label: 'Messages Today', value: '142' }, { label: 'Auto-responses', value: 'Enabled' }] },
+  { name: 'SIP Voice', description: 'Inbound & outbound calls, DID assignment, skill-based routing', icon: Phone, color: 'bg-blue-50 text-blue-700', status: 'connected', details: [{ label: 'Provider', value: 'Twilio' }, { label: 'Active DIDs', value: '4' }, { label: 'Calls Today', value: '43' }] },
+  { name: 'Zoho CRM', description: 'Fetch contact data — name, interactions, last order, notes', icon: Database, color: 'bg-coral-50 text-coral-500', status: 'not_configured', details: [{ label: 'Status', value: 'Awaiting API key' }, { label: 'Synced Contacts', value: '—' }] },
+  { name: 'WhatsApp Voice', description: 'Voice calling via WhatsApp (optional add-on)', icon: MessageCircle, color: 'bg-stem-25 text-stem-500', status: 'available', details: [{ label: 'Plan Required', value: '$25/user/mo' }, { label: 'Status', value: 'Available to enable' }] },
 ]
 
 const ITEMS_PER_PAGE = 6
@@ -315,8 +315,8 @@ function UsersTab() {
   }
 
   const ROLE_BADGE: Record<string, string> = {
-    Admin: 'bg-red-50 text-red-600', 'Ops Manager': 'bg-red-50 text-red-600',
-    'Support Agent': 'bg-yuzu-50 text-yuzu-900', 'Field Member': 'bg-blue-50 text-blue-600',
+    Admin: 'bg-red-50 text-red-700', 'Ops Manager': 'bg-red-50 text-red-700',
+    'Support Agent': 'bg-yuzu-50 text-yuzu-900', 'Field Member': 'bg-blue-50 text-blue-700',
     Member: 'bg-neutral-100 text-neutral-600',
   }
 
@@ -373,8 +373,8 @@ function UsersTab() {
                   <button onClick={() => { setEditingId(member.id); setEditRole(member.role); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-brand-text-secondary hover:bg-neutral-50 hover:text-brand-text"><Pencil className="w-3.5 h-3.5" /> Edit Role</button>
                   <button onClick={() => { setResendId(member.id); setResendMethod('email'); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-brand-text-secondary hover:bg-neutral-50 hover:text-brand-text"><Send className="w-3.5 h-3.5" /> Resend Invitation</button>
                   {member.deactivated
-                    ? <button onClick={() => { handleReactivate(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-green-600 hover:bg-green-50"><UserX className="w-3.5 h-3.5" /> Reactivate</button>
-                    : <button onClick={() => { setConfirmDeleteId(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-orange-500 hover:bg-orange-50"><UserX className="w-3.5 h-3.5" /> Deactivate</button>
+                    ? <button onClick={() => { handleReactivate(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-stem-500 hover:bg-stem-25"><UserX className="w-3.5 h-3.5" /> Reactivate</button>
+                    : <button onClick={() => { setConfirmDeleteId(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-coral-500 hover:bg-coral-50"><UserX className="w-3.5 h-3.5" /> Deactivate</button>
                   }
                 </div>
               )}
@@ -453,8 +453,8 @@ function UsersTab() {
                     <button onClick={() => { setEditingId(member.id); setEditRole(member.role); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-brand-text-secondary hover:bg-neutral-50 hover:text-brand-text"><Pencil className="w-3.5 h-3.5" /> Edit Role</button>
                     <button onClick={() => { setResendId(member.id); setResendMethod('email'); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-brand-text-secondary hover:bg-neutral-50 hover:text-brand-text"><Send className="w-3.5 h-3.5" /> Resend Invitation</button>
                     {member.deactivated
-                      ? <button onClick={() => { handleReactivate(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-green-600 hover:bg-green-50"><UserX className="w-3.5 h-3.5" /> Reactivate</button>
-                      : <button onClick={() => { setConfirmDeleteId(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-orange-500 hover:bg-orange-50"><UserX className="w-3.5 h-3.5" /> Deactivate</button>
+                      ? <button onClick={() => { handleReactivate(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-stem-500 hover:bg-stem-25"><UserX className="w-3.5 h-3.5" /> Reactivate</button>
+                      : <button onClick={() => { setConfirmDeleteId(member.id); setMenuOpenId(null); }} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-coral-500 hover:bg-coral-50"><UserX className="w-3.5 h-3.5" /> Deactivate</button>
                     }
                   </div>
                 )}
@@ -610,7 +610,7 @@ function UsersTab() {
             <p className="text-xs text-brand-text-tertiary mb-5">They won't be billed next cycle. You can reactivate them at any time.</p>
             <div className="flex justify-end gap-2">
               <button onClick={() => setConfirmDeleteId(null)} className="px-4 py-2 rounded-full border border-brand-border text-sm font-medium text-brand-text-secondary hover:bg-neutral-50">Cancel</button>
-              <button onClick={() => handleRemove(confirmDeleteId)} className="px-5 py-2 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold">Deactivate</button>
+              <button onClick={() => handleRemove(confirmDeleteId)} className="px-5 py-2 rounded-full bg-coral-500 hover:bg-coral-500 text-white text-sm font-semibold">Deactivate</button>
             </div>
           </div>
         </div>
@@ -630,7 +630,7 @@ function TeamsTab() {
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
-  const TEAM_COLORS = ['bg-blue-50 text-blue-600', 'bg-green-50 text-green-600', 'bg-purple-50 text-purple-600', 'bg-orange-50 text-orange-600', 'bg-pink-50 text-pink-600', 'bg-cyan-50 text-cyan-600']
+  const TEAM_COLORS = ['bg-blue-50 text-blue-700', 'bg-stem-25 text-stem-500', 'bg-purple-50 text-purple-700', 'bg-coral-50 text-coral-500', 'bg-red-50 text-red-700', 'bg-cyan-50 text-cyan-600']
 
   const filtered = teams.filter(t => t.name.toLowerCase().includes(search.toLowerCase()) || t.description.toLowerCase().includes(search.toLowerCase()))
 
@@ -802,7 +802,7 @@ function TeamsTab() {
             <p className="text-sm text-brand-text-secondary mb-5"><strong>{teams.find(t => t.id === confirmDeleteId)?.name}</strong> will be deleted. Users will not be removed.</p>
             <div className="flex justify-end gap-2">
               <button onClick={() => setConfirmDeleteId(null)} className="px-4 py-2 rounded-full border border-brand-border text-sm font-medium text-brand-text-secondary hover:bg-neutral-50">Cancel</button>
-              <button onClick={() => handleDelete(confirmDeleteId)} className="px-5 py-2 rounded-full bg-red-500 hover:bg-red-600 text-white text-sm font-semibold">Delete</button>
+              <button onClick={() => handleDelete(confirmDeleteId)} className="px-5 py-2 rounded-full bg-red-500 hover:bg-red-700 text-white text-sm font-semibold">Delete</button>
             </div>
           </div>
         </div>
@@ -899,7 +899,7 @@ function NumbersTab() {
                 </div>
               )}
               <div className="flex items-center gap-3 mb-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${did.status === 'active' ? 'bg-green-50 text-green-600' : 'bg-neutral-100 text-neutral-400'}`}>
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${did.status === 'active' ? 'bg-stem-25 text-stem-500' : 'bg-neutral-100 text-neutral-400'}`}>
                   <PhoneCall className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -931,7 +931,7 @@ function NumbersTab() {
                   <span className="text-brand-text-secondary">Assigned to</span>
                   <span className="text-brand-text font-medium">{did.assignedTo || 'Unassigned'}</span>
                   <span className="text-brand-text-secondary">Type</span>
-                  <span className={`font-medium px-2 py-0.5 rounded-full w-fit ${did.assignedType === 'team' ? 'bg-purple-50 text-purple-600' : did.assignedType === 'user' ? 'bg-blue-50 text-blue-600' : 'bg-neutral-100 text-neutral-500'}`}>
+                  <span className={`font-medium px-2 py-0.5 rounded-full w-fit ${did.assignedType === 'team' ? 'bg-purple-50 text-purple-700' : did.assignedType === 'user' ? 'bg-blue-50 text-blue-700' : 'bg-neutral-100 text-neutral-500'}`}>
                     {did.assignedType === 'unassigned' ? 'Unassigned' : did.assignedType.charAt(0).toUpperCase() + did.assignedType.slice(1)}
                   </span>
                   <span className="text-brand-text-secondary">Country</span>
@@ -951,11 +951,11 @@ function NumbersTab() {
               <span className="text-sm font-medium text-brand-text font-mono">{did.number}</span>
               <span className="text-sm text-brand-text-secondary">{did.label || '—'}</span>
               <span className="text-sm text-brand-text">{did.assignedTo || 'Unassigned'}</span>
-              <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${did.assignedType === 'team' ? 'bg-purple-50 text-purple-600' : did.assignedType === 'user' ? 'bg-blue-50 text-blue-600' : 'bg-neutral-100 text-neutral-500'}`}>
+              <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${did.assignedType === 'team' ? 'bg-purple-50 text-purple-700' : did.assignedType === 'user' ? 'bg-blue-50 text-blue-700' : 'bg-neutral-100 text-neutral-500'}`}>
                 {did.assignedType === 'unassigned' ? 'None' : did.assignedType.charAt(0).toUpperCase() + did.assignedType.slice(1)}
               </span>
               <span className="text-sm text-brand-text-secondary">{did.country}</span>
-              <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${did.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-neutral-100 text-neutral-500'}`}>{did.status === 'active' ? 'Active' : 'Inactive'}</span>
+              <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${did.status === 'active' ? 'bg-stem-25 text-stem-600' : 'bg-neutral-100 text-neutral-500'}`}>{did.status === 'active' ? 'Active' : 'Inactive'}</span>
               <div className="relative">
                 <button onClick={() => setMenuOpenId(menuOpenId === did.id ? null : did.id)} className="p-1 rounded-full hover:bg-neutral-100 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"><MoreHorizontal className="w-4 h-4" /></button>
                 {menuOpenId === did.id && (
@@ -1046,7 +1046,7 @@ function BillingTab() {
             <div><p className="text-sm text-brand-text">{inv.date}</p><p className="text-xs text-brand-text-secondary">{inv.users} users</p></div>
             <div className="flex items-center gap-3">
               <span className="text-sm font-medium text-brand-text">{inv.amount}</span>
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700">{inv.status}</span>
+              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stem-25 text-stem-600">{inv.status}</span>
               <button className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-400"><Download className="w-4 h-4" /></button>
             </div>
           </div>
@@ -1056,8 +1056,8 @@ function BillingTab() {
         <h3 className="text-sm font-semibold text-brand-text mb-3">User Changes</h3>
         {USER_CHANGES.map((change, i) => (
           <div key={i} className="flex items-center gap-3 py-2.5 border-b border-neutral-100 last:border-0">
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center ${change.action === 'added' ? 'bg-green-50' : 'bg-red-50'}`}>
-              {change.action === 'added' ? <Plus className="w-3.5 h-3.5 text-green-600" /> : <Minus className="w-3.5 h-3.5 text-red-500" />}
+            <div className={`w-7 h-7 rounded-full flex items-center justify-center ${change.action === 'added' ? 'bg-stem-25' : 'bg-red-50'}`}>
+              {change.action === 'added' ? <Plus className="w-3.5 h-3.5 text-stem-500" /> : <Minus className="w-3.5 h-3.5 text-red-500" />}
             </div>
             <div className="flex-1"><p className="text-sm text-brand-text">{change.name}</p><p className="text-xs text-brand-text-secondary">{change.date}</p></div>
             <span className="text-xs text-brand-text-secondary">{change.prorated ? `Prorated: ${change.prorated}` : change.note}</span>
@@ -1094,10 +1094,10 @@ function ConnectorsTab() {
                 ))}
               </div>
               <div className="flex items-center justify-between mt-3 pt-3 border-t border-neutral-100">
-                <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${isActive ? 'bg-green-50 text-green-700' : connector.status === 'available' ? 'bg-yuzu-50 text-yuzu-900' : 'bg-neutral-100 text-neutral-500'}`}>
+                <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${isActive ? 'bg-stem-25 text-stem-600' : connector.status === 'available' ? 'bg-yuzu-50 text-yuzu-900' : 'bg-neutral-100 text-neutral-500'}`}>
                   {isActive ? 'Connected' : connector.status === 'available' ? 'Available' : 'Not Configured'}
                 </span>
-                <button className="text-xs text-yuzu-900 hover:text-yuzu-800 font-medium flex items-center gap-1">
+                <button className="text-xs text-yuzu-900 hover:text-amber-700 font-medium flex items-center gap-1">
                   {isActive ? 'Settings' : 'Configure'} <ExternalLink className="w-3 h-3" />
                 </button>
               </div>
@@ -1118,7 +1118,7 @@ export default function SettingsPage() {
       <nav className={`shrink-0 bg-[#FAF7F4] rounded-2xl mr-4 pt-3 pb-3 transition-all duration-200 ${sidebarOpen ? 'w-52 px-2' : 'w-14 px-1.5'}`}>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="flex items-center justify-center w-full mb-2 p-2 rounded-lg text-brand-text-secondary hover:text-brand-text hover:bg-yuzu-100 transition-colors"
+          className="flex items-center justify-center w-full mb-2 p-2 rounded-lg text-brand-text-secondary hover:text-brand-text hover:bg-amber-25 transition-colors"
           title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
         >
           {sidebarOpen ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeft className="w-4 h-4" />}

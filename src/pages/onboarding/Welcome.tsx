@@ -58,7 +58,7 @@ export default function Welcome() {
             Already have an account?{' '}
             <button
               onClick={() => navigate('/onboarding/email?returning=true')}
-              className="text-yuzu-900 hover:text-yuzu-800 font-medium underline-offset-2 hover:underline"
+              className="text-yuzu-900 hover:text-amber-700 font-medium underline-offset-2 hover:underline"
             >
               Sign in
             </button>

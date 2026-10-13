@@ -25,7 +25,7 @@ export default function StepIndicator({
                 className={`
                   w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold transition-all
                   ${isComplete ? 'bg-yuzu-900 text-white' : ''}
-                  ${isCurrent ? 'bg-yuzu-400 text-yuzu-900 ring-4 ring-yuzu-100' : ''}
+                  ${isCurrent ? 'bg-yuzu-400 text-yuzu-900 ring-4 ring-amber-25' : ''}
                   ${!isComplete && !isCurrent ? 'bg-neutral-200 text-neutral-400' : ''}
                 `}
               >

@@ -14,15 +14,15 @@ const MESSAGES = [
 ]
 
 const PRIORITY_COLORS: Record<string, string> = {
-  High: 'bg-red-50 text-red-600',
+  High: 'bg-red-50 text-red-700',
   Medium: 'bg-yuzu-50 text-yuzu-900',
   Low: 'bg-neutral-100 text-neutral-500',
 }
 
 const CHANNEL_COLORS: Record<string, string> = {
-  DM: 'bg-blue-50 text-blue-600',
-  Channel: 'bg-purple-50 text-purple-600',
-  WhatsApp: 'bg-green-50 text-green-700',
+  DM: 'bg-blue-50 text-blue-700',
+  Channel: 'bg-purple-50 text-purple-700',
+  WhatsApp: 'bg-stem-25 text-stem-600',
 }
 
 export default function InboxPage() {

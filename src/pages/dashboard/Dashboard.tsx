@@ -10,10 +10,10 @@ import {
 import Confetti from '../../components/Confetti'
 
 const WELCOME_FEATURES = [
-  { label: 'Voice & Calls', icon: Headphones, color: 'bg-purple-50 text-purple-600' },
-  { label: 'Integrations', icon: Plug, color: 'bg-green-50 text-green-600' },
-  { label: 'Workflows', icon: Workflow, color: 'bg-orange-50 text-orange-600' },
-  { label: 'Team Inbox', icon: Users, color: 'bg-pink-50 text-pink-600' },
+  { label: 'Voice & Calls', icon: Headphones, color: 'bg-purple-50 text-purple-700' },
+  { label: 'Integrations', icon: Plug, color: 'bg-stem-25 text-stem-500' },
+  { label: 'Workflows', icon: Workflow, color: 'bg-coral-50 text-coral-500' },
+  { label: 'Team Inbox', icon: Users, color: 'bg-red-50 text-red-700' },
 ]
 
 function WelcomeModal({ onClose }: { onClose: () => void }) {
@@ -61,12 +61,12 @@ function WelcomeModal({ onClose }: { onClose: () => void }) {
             </button>
           </div>
 
-          <div className="px-6 py-3 bg-green-50 border-t border-green-100 flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full bg-green-400 flex items-center justify-center">
+          <div className="px-6 py-3 bg-stem-25 border-t border-stem-50 flex items-center gap-2">
+            <div className="w-5 h-5 rounded-full bg-stem-200 flex items-center justify-center">
               <Radio className="w-3 h-3 text-white" />
             </div>
-            <span className="text-xs text-green-700">Your organization has activated trial subscription successfully.</span>
-            <button onClick={onClose} className="ml-auto text-green-400 hover:text-green-600">
+            <span className="text-xs text-stem-600">Your organization has activated trial subscription successfully.</span>
+            <button onClick={onClose} className="ml-auto text-stem-200 hover:text-stem-500">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -152,11 +152,11 @@ export default function Dashboard() {
                 key={step.id}
                 className={`flex items-start gap-3.5 p-3.5 rounded-xl border transition-all ${
                   step.complete
-                    ? 'border-green-100 bg-green-50/40'
+                    ? 'border-stem-50 bg-stem-25/40'
                     : 'border-yuzu-300/40 bg-yuzu-50/50'
                 }`}
               >
-                <div className={`mt-0.5 shrink-0 ${step.complete ? 'text-green-500' : 'text-neutral-300'}`}>
+                <div className={`mt-0.5 shrink-0 ${step.complete ? 'text-stem-300' : 'text-neutral-300'}`}>
                   {step.complete ? (
                     <CheckCircle2 className="w-5 h-5" />
                   ) : (
@@ -164,7 +164,7 @@ export default function Dashboard() {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className={`text-sm font-medium ${step.complete ? 'text-green-700' : 'text-brand-text'}`}>
+                  <p className={`text-sm font-medium ${step.complete ? 'text-stem-600' : 'text-brand-text'}`}>
                     {step.label}
                   </p>
                   <p className="text-xs text-brand-text-secondary mt-0.5">{step.description}</p>
@@ -205,7 +205,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-3">
               <Shield className="w-4 h-4 text-brand-text-secondary" />
               <span className="text-sm text-brand-text-secondary">Trial:</span>
-              <span className="text-sm font-semibold text-green-600">14 days left</span>
+              <span className="text-sm font-semibold text-stem-500">14 days left</span>
             </div>
           </div>
 
@@ -244,7 +244,7 @@ export default function Dashboard() {
             className="flex items-center gap-3.5 p-4 rounded-2xl border border-brand-border bg-white hover:border-yuzu-400/40 hover:shadow-sm transition-all text-left group"
           >
             <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
-              <Plug className="w-5 h-5 text-blue-600" />
+              <Plug className="w-5 h-5 text-blue-700" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-brand-text group-hover:text-yuzu-900 transition-colors">Connect Channels</p>
@@ -257,8 +257,8 @@ export default function Dashboard() {
             onClick={() => navigate('/app/settings')}
             className="flex items-center gap-3.5 p-4 rounded-2xl border border-brand-border bg-white hover:border-yuzu-400/40 hover:shadow-sm transition-all text-left group"
           >
-            <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center shrink-0">
-              <Building2 className="w-5 h-5 text-purple-600" />
+            <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-50 flex items-center justify-center shrink-0">
+              <Building2 className="w-5 h-5 text-purple-700" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-brand-text group-hover:text-yuzu-900 transition-colors">Company Profile</p>
@@ -276,13 +276,13 @@ export default function Dashboard() {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <h2 className="text-base font-semibold text-brand-text">Business Plan</h2>
-                <span className="text-[10px] font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded-full uppercase tracking-wider">Trial</span>
+                <span className="text-[10px] font-semibold text-stem-600 bg-stem-50 px-2 py-0.5 rounded-full uppercase tracking-wider">Trial</span>
               </div>
               <p className="text-sm text-brand-text-secondary">$20/user/month after trial ends</p>
             </div>
             <button
               onClick={() => navigate('/app/settings')}
-              className="text-xs font-medium text-yuzu-900 hover:text-yuzu-800 flex items-center gap-1"
+              className="text-xs font-medium text-yuzu-900 hover:text-amber-700 flex items-center gap-1"
             >
               Manage plan <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
@@ -308,10 +308,10 @@ export default function Dashboard() {
         <h2 className="text-base font-semibold text-brand-text mb-3">Resources</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {[
-            { title: 'Help Center', desc: 'Browse articles and guides to find answers quickly.', icon: BookOpen, color: 'text-green-600' },
+            { title: 'Help Center', desc: 'Browse articles and guides to find answers quickly.', icon: BookOpen, color: 'text-stem-500' },
             { title: 'Yuzu Academy', desc: 'Videos, courses, and best practices to master yuzu.', icon: GraduationCap, color: 'text-yuzu-900' },
-            { title: 'Getting Started', desc: 'Follow simple steps to get up and running in minutes.', icon: Rocket, color: 'text-blue-600' },
-            { title: "What's New", desc: 'See the latest features and improvements.', icon: Lightbulb, color: 'text-purple-600' },
+            { title: 'Getting Started', desc: 'Follow simple steps to get up and running in minutes.', icon: Rocket, color: 'text-blue-700' },
+            { title: "What's New", desc: 'See the latest features and improvements.', icon: Lightbulb, color: 'text-purple-700' },
           ].map(({ title, desc, icon: Icon, color }) => (
             <div key={title} className="bg-white rounded-2xl border border-brand-border p-4 hover:shadow-sm hover:border-yuzu-400/40 transition-all cursor-pointer group">
               <div className="flex items-center gap-2.5 mb-2">
@@ -334,7 +334,7 @@ export default function Dashboard() {
           { label: 'iOS', icon: Smartphone, action: 'App Store' },
           { label: 'Android', icon: Smartphone, action: 'Google Play' },
         ].map(({ label, icon: Icon, action }) => (
-          <button key={label} className="flex items-center gap-1.5 text-xs text-yuzu-900 hover:text-yuzu-800 font-medium transition-colors">
+          <button key={label} className="flex items-center gap-1.5 text-xs text-yuzu-900 hover:text-amber-700 font-medium transition-colors">
             <Icon className="w-3.5 h-3.5" />
             {label}
             <span className="text-brand-text-secondary font-normal">({action})</span>
