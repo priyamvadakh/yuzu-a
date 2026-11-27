@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom'
 import { PartyPopper, MessageSquare, Mic, CheckSquare } from 'lucide-react'
 import Logo from '../../components/Logo'
+import SkipButton from '../../components/SkipButton'
 
 export default function InvitedSuccess() {
   const location = useLocation()
@@ -9,8 +10,9 @@ export default function InvitedSuccess() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <header className="px-6 py-5 flex items-center">
+      <header className="px-6 py-5 flex items-center justify-between">
         <Logo />
+        <SkipButton />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-6">

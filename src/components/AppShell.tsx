@@ -15,6 +15,8 @@ import {
   ChevronRight,
   Menu,
   House,
+  TrendingUp,
+  ShieldCheck,
 } from 'lucide-react'
 import Logo from './Logo'
 
@@ -25,6 +27,7 @@ const TOP_NAV = [
 
 const NAV_ITEMS = [
   { to: '/app/conversations', icon: MessageSquare, label: 'Conversations' },
+  { to: '/app/insights', icon: TrendingUp, label: 'Insights' },
   { to: '/app/tasks', icon: CheckSquare, label: 'Tasks' },
   { to: '/app/voice', icon: Headphones, label: 'Voice & Calls' },
   { to: '/app/settings', icon: Settings, label: 'Settings' },
@@ -43,6 +46,7 @@ export default function AppShell() {
     '/app': '',
     '/app/dashboard': 'Dashboard',
     '/app/conversations': 'Conversations',
+    '/app/insights': 'Insights',
     '/app/tasks': 'Tasks',
     '/app/voice': 'Voice & Calls',
     '/app/ai-agents': '',
@@ -245,6 +249,13 @@ export default function AppShell() {
                 >
                   <Bell className="w-4 h-4" />
                   Notification settings
+                </button>
+                <button
+                  onClick={() => { setDropdownOpen(false); navigate('/ops'); }}
+                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-brand-text-secondary hover:bg-neutral-50 hover:text-brand-text transition-colors"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  Super admin
                 </button>
               </div>
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import StepIndicator from './StepIndicator'
 import Logo from './Logo'
+import SkipButton from './SkipButton'
 
 interface OnboardingLayoutProps {
   children: ReactNode
@@ -21,8 +22,9 @@ export default function OnboardingLayout({
 }: OnboardingLayoutProps) {
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <header className="px-6 py-5 flex items-center">
+      <header className="px-6 py-5 flex items-center justify-between">
         <Logo />
+        <SkipButton />
       </header>
 
       {showSteps && (

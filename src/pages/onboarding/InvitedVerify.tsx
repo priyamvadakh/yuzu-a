@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'
 import Logo from '../../components/Logo'
+import SkipButton from '../../components/SkipButton'
 
 export default function InvitedVerify() {
   const navigate = useNavigate()
@@ -22,8 +23,9 @@ export default function InvitedVerify() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <header className="px-6 py-5 flex items-center">
+      <header className="px-6 py-5 flex items-center justify-between">
         <Logo />
+        <SkipButton />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-6">

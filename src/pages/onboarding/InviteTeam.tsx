@@ -10,6 +10,7 @@ import {
   UserPlus,
 } from 'lucide-react'
 import Logo from '../../components/Logo'
+import SkipButton from '../../components/SkipButton'
 import Dropdown from '../../components/Dropdown'
 
 const ROLES = ['Member', 'Field Member', 'Support Agent', 'Ops Manager']
@@ -56,6 +57,7 @@ export default function InviteTeam() {
     <div className="min-h-screen bg-white flex flex-col">
       <header className="px-6 py-5 flex items-center justify-between">
         <Logo />
+        <SkipButton />
       </header>
 
       <main className="flex-1 flex items-start justify-center px-6 py-8">
