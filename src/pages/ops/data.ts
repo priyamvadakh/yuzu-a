@@ -1,9 +1,12 @@
 export type WorkspaceStatus = 'active' | 'invited'
 
+export const ROLES = ['Member', 'Field Member', 'Support Agent', 'Ops Manager', 'Admin'] as const
+export type Role = typeof ROLES[number]
+
 export interface WorkspaceUser {
   name: string
   email: string
-  role: 'Admin' | 'Member'
+  role: Role
   lastActive: string
   status: 'active' | 'invited'
 }
@@ -72,7 +75,7 @@ const team = (admin: { name: string; email: string }, domain: string, size: numb
     return {
       name: `${first} ${last}`,
       email: `${first.toLowerCase()}.${last.toLowerCase()}${i}@${domain}`,
-      role: i === 0 ? 'Admin' : 'Member',
+      role: i === 0 ? 'Admin' : i % 7 === 1 ? 'Ops Manager' : i % 5 === 2 ? 'Support Agent' : i % 3 === 0 ? 'Field Member' : 'Member',
       lastActive: isInvited ? '—' : SEEN[i % SEEN.length],
       status: isInvited ? 'invited' : 'active',
     }

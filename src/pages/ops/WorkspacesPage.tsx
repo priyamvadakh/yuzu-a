@@ -7,7 +7,7 @@ import { Avatar, COL_HEAD, FilterPills, OutlineButton, PageHeader, Panel, Status
 
 type Filter = WorkspaceStatus | 'all'
 
-const ROW_GRID = 'grid grid-cols-[minmax(200px,1.3fr)_minmax(200px,1.3fr)_80px_80px_minmax(220px,1fr)] items-center gap-4'
+const dash = <span className="text-neutral-400">—</span>
 
 export default function WorkspacesPage() {
   const navigate = useNavigate()
@@ -32,67 +32,75 @@ export default function WorkspacesPage() {
             ]}
           />
 
-          <div className="overflow-x-auto mt-5">
-            <div className="min-w-[880px]">
-              <div className={`${ROW_GRID} ${COL_HEAD} px-6 pb-3`}>
-                <span>Workspace</span>
-                <span>Admin</span>
-                <span>Groups</span>
-                <span>Users</span>
-                <span className="text-right">Status</span>
-              </div>
-              <div className="space-y-3">
+          <div className="overflow-x-auto mt-4">
+            <table className="w-full text-sm min-w-[720px]">
+              <thead>
+                <tr className={`${COL_HEAD} border-b border-brand-border`}>
+                  <th className="text-left font-semibold pl-0 pr-3 py-2">Workspace</th>
+                  <th className="text-left font-semibold px-3 py-2">Admin</th>
+                  <th className="text-left font-semibold px-3 py-2">Groups</th>
+                  <th className="text-left font-semibold px-3 py-2">Users</th>
+                  <th className="text-left font-semibold px-3 py-2">Status</th>
+                  <th className="px-3 py-2" />
+                </tr>
+              </thead>
+              <tbody>
                 {rows.map(w => {
                   const isActive = w.status === 'active'
                   return (
-                    <div
+                    <tr
                       key={w.id}
                       onClick={() => navigate(`/ops/workspaces/${w.id}`)}
-                      className={`${ROW_GRID} px-6 py-5 rounded-2xl border border-brand-border bg-white hover:border-neutral-300 hover:shadow-sm cursor-pointer transition-all`}
+                      className="border-b border-brand-border last:border-0 hover:bg-neutral-50 cursor-pointer"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Avatar name={w.name} />
-                        <div className="min-w-0">
-                          <p className="font-semibold text-brand-text truncate">{w.name}</p>
-                          <p className="text-sm text-brand-text-secondary truncate">{w.domain}</p>
-                        </div>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-semibold text-brand-text truncate">{w.admin.name}</p>
-                        <p className="text-sm text-brand-text-secondary truncate">{w.admin.email}</p>
-                      </div>
-                      <span className="text-lg font-bold text-brand-text tabular-nums">{isActive ? w.groups : <span className="text-neutral-400">—</span>}</span>
-                      <span className="text-lg font-bold text-brand-text tabular-nums">{isActive ? w.users.length : <span className="text-neutral-400">—</span>}</span>
-                      <div className="flex items-center justify-end gap-3">
-                        {isActive ? (
-                          <>
-                            <StatusTag tone="active">Active</StatusTag>
-                            <OutlineButton onClick={() => logIn(w.id)}>Log in</OutlineButton>
-                          </>
-                        ) : (
-                          <div className="flex flex-col items-end gap-2">
-                            <div className="flex items-center gap-3">
-                              <StatusTag tone="invited">Invited {timeAgo(w.invitedAt)}</StatusTag>
-                              <OutlineButton onClick={() => resend(w.id)}>Resend</OutlineButton>
-                            </div>
-                            <button
-                              onClick={e => {
-                                e.stopPropagation()
-                                if (confirm(`Revoke the invitation for ${w.admin.name}?`)) revoke(w.id)
-                              }}
-                              className="text-sm text-brand-text-secondary hover:text-red-700 pr-4"
-                            >
-                              Revoke
-                            </button>
+                      <td className="pl-0 pr-3 py-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <Avatar name={w.name} size="sm" />
+                          <div className="min-w-0">
+                            <p className="font-semibold text-brand-text truncate">{w.name}</p>
+                            <p className="text-xs text-brand-text-secondary truncate">{w.domain}</p>
                           </div>
-                        )}
-                      </div>
-                    </div>
+                        </div>
+                      </td>
+                      <td className="px-3 py-2 min-w-0">
+                        <p className="text-brand-text truncate">{w.admin.name}</p>
+                        <p className="text-xs text-brand-text-secondary truncate">{w.admin.email}</p>
+                      </td>
+                      <td className="px-3 py-2 tabular-nums">{isActive ? w.groups : dash}</td>
+                      <td className="px-3 py-2 tabular-nums">{isActive ? w.users.length : dash}</td>
+                      <td className="px-3 py-2">
+                        {isActive
+                          ? <StatusTag tone="active">Active</StatusTag>
+                          : <StatusTag tone="invited">Invited {timeAgo(w.invitedAt)}</StatusTag>}
+                      </td>
+                      <td className="px-3 py-2">
+                        <div className="flex items-center justify-end gap-2">
+                          {isActive ? (
+                            <OutlineButton size="sm" onClick={() => logIn(w.id)}>Log in</OutlineButton>
+                          ) : (
+                            <>
+                              <button
+                                onClick={e => {
+                                  e.stopPropagation()
+                                  if (confirm(`Revoke the invitation for ${w.admin.name}?`)) revoke(w.id)
+                                }}
+                                className="text-xs text-brand-text-secondary hover:text-red-700 px-1"
+                              >
+                                Revoke
+                              </button>
+                              <OutlineButton size="sm" onClick={() => resend(w.id)}>Resend</OutlineButton>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
                   )
                 })}
-                {rows.length === 0 && <p className="text-sm text-brand-text-secondary text-center py-10">No workspaces here yet.</p>}
-              </div>
-            </div>
+                {rows.length === 0 && (
+                  <tr><td colSpan={6} className="text-sm text-brand-text-secondary text-center py-8">No workspaces here yet.</td></tr>
+                )}
+              </tbody>
+            </table>
           </div>
         </Panel>
       </div>

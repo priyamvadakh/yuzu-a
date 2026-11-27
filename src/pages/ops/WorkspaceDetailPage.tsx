@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
-import { activeUsers, timeAgo } from './data'
+import { ROLES, activeUsers, timeAgo, type Role } from './data'
 import { useOps } from './store'
 import { AuditList } from './AuditLogPage'
 import { Avatar, COL_HEAD, FilterPills, OutlineButton, Panel, StatCard, StatusTag } from './ui'
@@ -12,6 +12,7 @@ export default function WorkspaceDetailPage() {
   const { id } = useParams()
   const { workspaces, audit, logIn, resend, revoke } = useOps()
   const [tab, setTab] = useState<Tab>('users')
+  const [role, setRole] = useState<Role | 'all'>('all')
   const ws = workspaces.find(w => w.id === id)
 
   if (!ws) {
@@ -25,6 +26,7 @@ export default function WorkspaceDetailPage() {
 
   const isActive = ws.status === 'active'
   const activity = audit.filter(a => a.workspaceId === ws.id)
+  const people = ws.users.filter(u => role === 'all' || u.role === role)
 
   return (
     <>
@@ -64,13 +66,11 @@ export default function WorkspaceDetailPage() {
 
       <div className="p-5 lg:p-8 space-y-6">
         {isActive && (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <StatCard label="People" value={ws.users.length} sub={`${activeUsers(ws)} active`} />
             <StatCard label="Groups" value={ws.groups} />
             <StatCard label="Messages" value={ws.messages.toLocaleString()} sub="this month" />
-            <StatCard label="Voice notes" value={ws.voiceNotes.toLocaleString()} sub="this month" />
             <StatCard label="Tasks" value={ws.tasks.toLocaleString()} sub="this month" />
-            <StatCard label="AI cost" value={`$${ws.aiCost.toFixed(2)}`} sub="this month" />
           </div>
         )}
 
@@ -91,33 +91,59 @@ export default function WorkspaceDetailPage() {
                 No one has joined yet. {ws.admin.name} hasn't accepted the invitation.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[620px]">
-                  <thead>
-                    <tr className={`${COL_HEAD} border-b border-brand-border`}>
-                      <th className="text-left font-semibold px-3 py-3">Name</th>
-                      <th className="text-left font-semibold px-3 py-3">Role</th>
-                      <th className="text-left font-semibold px-3 py-3">Last active</th>
-                      <th className="text-right font-semibold px-3 py-3">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ws.users.map(u => (
-                      <tr key={u.email} className="border-b border-brand-border last:border-0">
-                        <td className="px-3 py-3">
-                          <p className="font-semibold text-brand-text">{u.name}</p>
-                          <p className="text-brand-text-secondary">{u.email}</p>
-                        </td>
-                        <td className="px-3 py-3 text-brand-text">{u.role}</td>
-                        <td className="px-3 py-3 text-brand-text-secondary">{u.lastActive}</td>
-                        <td className="px-3 py-3 text-right">
-                          <StatusTag tone={u.status === 'active' ? 'active' : 'invited'}>{u.status}</StatusTag>
-                        </td>
+              <>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {(['all', ...ROLES] as const).map(r => {
+                    const n = r === 'all' ? ws.users.length : ws.users.filter(u => u.role === r).length
+                    const on = role === r
+                    return (
+                      <button
+                        key={r}
+                        onClick={() => setRole(r)}
+                        className={`h-7 px-3 rounded-full text-xs font-medium border transition-colors whitespace-nowrap ${
+                          on ? 'bg-yuzu-50 border-yuzu-300 text-yuzu-900' : 'bg-white border-brand-border text-brand-text-secondary hover:bg-neutral-50'
+                        }`}
+                      >
+                        {r === 'all' ? 'All roles' : r} <span className="tabular-nums opacity-70">{n}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm min-w-[620px]">
+                    <thead>
+                      <tr className={`${COL_HEAD} border-b border-brand-border`}>
+                        <th className="text-left font-semibold pl-0 pr-3 py-2">Name</th>
+                        <th className="text-left font-semibold px-3 py-2">Role</th>
+                        <th className="text-left font-semibold px-3 py-2">Last active</th>
+                        <th className="text-left font-semibold px-3 py-2">Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {people.map(u => (
+                        <tr key={u.email} className="border-b border-brand-border last:border-0">
+                          <td className="pl-0 pr-3 py-2">
+                            <p className="font-semibold text-brand-text">{u.name}</p>
+                            <p className="text-xs text-brand-text-secondary">{u.email}</p>
+                          </td>
+                          <td className="px-3 py-2">
+                            <span className={`px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                              u.role === 'Admin' ? 'bg-yuzu-50 text-yuzu-900' : 'bg-neutral-100 text-brand-text'
+                            }`}>{u.role}</span>
+                          </td>
+                          <td className="px-3 py-2 text-brand-text-secondary">{u.lastActive}</td>
+                          <td className="px-3 py-2">
+                            <StatusTag tone={u.status === 'active' ? 'active' : 'invited'}>{u.status}</StatusTag>
+                          </td>
+                        </tr>
+                      ))}
+                      {people.length === 0 && (
+                        <tr><td colSpan={4} className="text-center text-brand-text-secondary py-8">No one with this role.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         </Panel>

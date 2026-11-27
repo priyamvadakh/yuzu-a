@@ -9,10 +9,11 @@ const AVATAR_TINTS = [
   'bg-coral-50 text-coral-700',
 ]
 
-export function Avatar({ name }: { name: string }) {
+export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
   const tint = AVATAR_TINTS[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AVATAR_TINTS.length]
+  const dims = size === 'sm' ? 'w-7 h-7 rounded-md text-xs' : 'w-10 h-10 rounded-lg text-sm'
   return (
-    <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${tint}`}>
+    <div className={`${dims} flex items-center justify-center font-bold shrink-0 ${tint}`}>
       {name[0]?.toUpperCase()}
     </div>
   )
@@ -41,11 +42,11 @@ export function PrimaryButton({ children, onClick }: { children: ReactNode; onCl
   )
 }
 
-export function OutlineButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+export function OutlineButton({ children, onClick, size = 'md' }: { children: ReactNode; onClick: () => void; size?: 'sm' | 'md' }) {
   return (
     <button
       onClick={e => { e.stopPropagation(); onClick() }}
-      className="h-9 px-4 rounded-full border border-neutral-300 bg-white text-sm font-medium text-brand-text hover:bg-neutral-100 transition-colors whitespace-nowrap"
+      className={`${size === 'sm' ? 'h-7 px-3 text-xs' : 'h-9 px-4 text-sm'} rounded-full border border-neutral-300 bg-white font-medium text-brand-text hover:bg-neutral-100 transition-colors whitespace-nowrap`}
     >
       {children}
     </button>

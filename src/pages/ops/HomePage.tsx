@@ -20,8 +20,6 @@ export default function HomePage() {
   const people = active.reduce((s, w) => s + w.users.length, 0)
   const online = active.reduce((s, w) => s + activeUsers(w), 0)
   const messages = active.reduce((s, w) => s + w.messages, 0)
-  const voiceNotes = active.reduce((s, w) => s + w.voiceNotes, 0)
-  const aiCost = active.reduce((s, w) => s + w.aiCost, 0)
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
@@ -35,12 +33,10 @@ export default function HomePage() {
       </header>
 
       <div className="p-5 lg:p-8 space-y-6">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           <StatCard label="Active workspaces" value={active.length} sub={`${invited} invitation${invited === 1 ? '' : 's'} open`} />
           <StatCard label="People" value={people} sub={`${online} active · ${people - online} invited`} />
           <StatCard label="Messages" value={messages.toLocaleString()} sub="this month" />
-          <StatCard label="Voice notes" value={voiceNotes.toLocaleString()} sub="this month" />
-          <StatCard label="AI processing cost" value={`$${aiCost.toFixed(2)}`} sub="transcription · translation · summary" />
         </div>
 
         <Panel>
@@ -54,12 +50,10 @@ export default function HomePage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className={`${COL_HEAD} border-b border-brand-border`}>
-                  <th className="text-left font-semibold px-3 py-3">Workspace</th>
-                  <th className="text-right font-semibold px-3 py-3">People</th>
-                  <th className="text-right font-semibold px-3 py-3">Active</th>
-                  <th className="text-right font-semibold px-3 py-3">Messages</th>
-                  <th className="text-right font-semibold px-3 py-3">Voice notes</th>
-                  <th className="text-right font-semibold px-3 py-3">AI cost</th>
+                  <th className="text-left font-semibold pl-0 pr-3 py-2">Workspace</th>
+                  <th className="text-left font-semibold px-3 py-2">People</th>
+                  <th className="text-left font-semibold px-3 py-2">Active</th>
+                  <th className="text-left font-semibold px-3 py-2">Messages</th>
                 </tr>
               </thead>
               <tbody>
@@ -71,20 +65,18 @@ export default function HomePage() {
                       onClick={() => navigate(`/ops/workspaces/${w.id}`)}
                       className="border-b border-brand-border last:border-0 hover:bg-neutral-50 cursor-pointer"
                     >
-                      <td className="px-3 py-3">
-                        <div className="flex items-center gap-3">
-                          <Avatar name={w.name} />
+                      <td className="pl-0 pr-3 py-2">
+                        <div className="flex items-center gap-2.5">
+                          <Avatar name={w.name} size="sm" />
                           <div className="min-w-0">
                             <p className="font-semibold text-brand-text truncate">{w.name}</p>
-                            <p className="text-brand-text-secondary truncate">{isActive ? w.domain : `Invited ${timeAgo(w.invitedAt)}`}</p>
+                            <p className="text-xs text-brand-text-secondary truncate">{isActive ? w.domain : `Invited ${timeAgo(w.invitedAt)}`}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-right tabular-nums">{isActive ? w.users.length : dash}</td>
-                      <td className="px-3 py-3 text-right tabular-nums">{isActive ? activeUsers(w) : dash}</td>
-                      <td className="px-3 py-3 text-right tabular-nums">{isActive ? w.messages.toLocaleString() : dash}</td>
-                      <td className="px-3 py-3 text-right tabular-nums">{isActive ? w.voiceNotes.toLocaleString() : dash}</td>
-                      <td className="px-3 py-3 text-right tabular-nums">{isActive ? `$${w.aiCost.toFixed(2)}` : dash}</td>
+                      <td className="px-3 py-2 tabular-nums">{isActive ? w.users.length : dash}</td>
+                      <td className="px-3 py-2 tabular-nums">{isActive ? activeUsers(w) : dash}</td>
+                      <td className="px-3 py-2 tabular-nums">{isActive ? w.messages.toLocaleString() : dash}</td>
                     </tr>
                   )
                 })}
