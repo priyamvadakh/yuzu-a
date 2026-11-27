@@ -26,7 +26,7 @@ export default function HomePage() {
     <>
       <header className="flex flex-wrap items-center justify-between gap-4 px-5 lg:px-8 py-5 border-b border-brand-border bg-white">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-yuzu-900">{greeting()}, {STAFF_NAME} 👋</h1>
+          <h1 className="text-lg lg:text-xl font-bold text-yuzu-900">{greeting()}, {STAFF_NAME} 👋</h1>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-text-secondary mt-1">{today}</p>
         </div>
         <InviteAdminButton />
